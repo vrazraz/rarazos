@@ -1,0 +1,63 @@
+# dependencies
+node_modules
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+coverage
+
+# next.js
+.next/
+out/
+build
+dist
+
+# production
+*.tsbuildinfo
+next-env.d.ts
+
+# misc
+.DS_Store
+*.pem
+Thumbs.db
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env*.local
+.env
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# vercel
+.vercel
+
+# user-uploaded content (kept locally / on server)
+# When ADMIN_GIT_AUTOCOMMIT=true, auto-commit hook will stage these,
+# overriding the ignore via "git add" — so this only protects against
+# accidental "git add ." catching unintended uploads.
+public/uploads/*
+!public/uploads/.gitkeep
+
+# telegram + analytics caches (live state, not source)
+content/feed/*
+!content/feed/seed-*.json
+content/_analytics/
+content/pet/*.source.mdx
+
+# claude memory (local only)
+.claude/

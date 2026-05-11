@@ -1,0 +1,22 @@
+---
+title: "Designing for MLOps: where standard patterns break"
+slug: "02-on-mlops-design"
+publishedAt: "2026-04-22"
+lead: "A note on why typical dashboard patterns fail when you're shipping for pipelines, experiments, and models."
+---
+
+# Designing for MLOps: where standard patterns break
+
+If you're building a dashboard for marketing or sales, you have a reliable kit: KPI cards on top, charts in the middle, a table at the bottom. The pattern works because the data is already aggregated and the question is the same: "how are we doing?"
+
+In MLOps, this doesn't hold.
+
+## Why
+
+- **Entities are non-linear.** Experiment → run → artifact → model → deployment — this isn't a funnel, it's a graph with cycles. A linear dashboard can't express the connections.
+- **Time is always present.** Every object has a history: which version, which commit, which dataset. The time axis belongs everywhere, not just on the hero chart.
+- **Your user isn't a "manager."** They're an engineer who came to find out why yesterday's run died on epoch 12. Design should help them dig, not "overview."
+
+## What works instead
+
+This is a template post. Replace it with real writing or delete `content/blog/02-on-mlops-design.en.mdx`.

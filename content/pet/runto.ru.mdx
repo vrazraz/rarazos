@@ -1,0 +1,201 @@
+---
+title: runto
+slug: runto
+repo: vrazraz/runto
+demoUrl: ''
+stack: []
+stars: 0
+featured: false
+hidden: false
+overrideContent: false
+lastSyncedAt: '2026-05-08T12:21:59.166Z'
+lead: Lightweight Punto Switcher clone written in Rust for Windows
+---
+# Runto
+
+A lightweight Punto Switcher clone written in Rust for Windows.
+
+## Features
+
+- Automatic keyboard layout switching between Russian and English
+- Hybrid language detection (statistical + dictionary based)
+- Auto-replacement for abbreviations and typos
+- Application exclusion list
+- Configurable sound notifications
+- System tray integration with menu
+- Autostart with Windows
+- CLI interface for all settings
+
+## Installation
+
+```bash
+cargo install --path .
+```
+
+Or download pre-built binaries from [Releases](https://github.com/vrazraz/runto/releases).
+
+## Usage
+
+```bash
+# Start the daemon
+runto
+
+# With custom config
+runto --config path/to/config.toml
+
+# Verbose logging
+runto -v
+
+# Check status
+runto status
+
+# Stop the daemon
+runto stop
+
+# Convert text manually
+runto convert "ghbdtn"
+# Output: привет
+```
+
+### Autostart Management
+
+```bash
+# Enable autostart with Windows
+runto autostart enable
+
+# Disable autostart
+runto autostart disable
+
+# Check autostart status
+runto autostart status
+
+# Toggle autostart
+runto autostart toggle
+```
+
+### Sound Settings
+
+```bash
+# Enable sound notifications
+runto sound enable
+
+# Disable sound
+runto sound disable
+
+# Set volume (0.0 - 1.0)
+runto sound volume 0.7
+
+# Test sound
+runto sound test
+```
+
+## Configuration
+
+Configuration file location: `%APPDATA%\runto\config.toml`
+
+```toml
+[general]
+enabled = true
+buffer_size = 50
+confidence_threshold = 0.75
+autostart = false
+
+[sound]
+enabled = true
+volume = 0.5
+# custom_sound = "path/to/sound.wav"
+
+[detection]
+statistical_weight = 0.6
+dictionary_weight = 0.4
+
+[exclusions]
+# Apps where Runto is disabled
+apps = ["code.exe", "idea64.exe", "vmware.exe"]
+
+[replacements]
+# Auto-replacements: trigger = replacement
+"btw" = "by the way"
+"тд" = "так далее"
+"итд" = "и так далее"
+
+[hotkeys]
+convert_selection = "Ctrl+Shift+X"
+toggle_enabled = "Ctrl+Shift+P"
+```
+
+## System Tray
+
+When running, Runto shows an icon in the system tray with the following menu:
+- **Toggle** - Enable/disable layout switching
+- **Toggle Sound** - Enable/disable sound notifications
+- **Exit** - Close the application
+
+## Building
+
+### Prerequisites
+- Rust 1.70+
+- Windows SDK (for Windows builds)
+
+### Commands
+
+```bash
+# Debug build
+cargo build
+
+# Release build (optimized)
+cargo build --release
+
+# Run tests
+cargo test
+
+# Generate icon (requires Python + Pillow)
+python scripts/generate_icon.py
+```
+
+### Cross-compilation
+
+The project can be built on any platform, but full functionality requires Windows.
+Non-Windows builds will run in stub mode for development/testing.
+
+## How It Works
+
+1. **Keyboard Hook** - Intercepts keystrokes using Windows Low-Level Keyboard Hook
+2. **Text Buffer** - Stores recent characters in a ring buffer
+3. **Language Detection** - Uses hybrid approach:
+   - Statistical analysis (bigram frequency)
+   - Dictionary lookup (~500 common words per language)
+4. **Layout Switching** - Detects wrong layout and:
+   - Sends backspaces to delete incorrect text
+   - Switches system keyboard layout
+   - Types the corrected text
+
+## Project Structure
+
+```
+runto/
+├── src/
+│   ├── main.rs         # CLI entry point
+│   ├── app.rs          # Application lifecycle
+│   ├── engine.rs       # Core switching logic
+│   ├── config.rs       # Configuration management
+│   ├── autostart.rs    # Windows autostart
+│   ├── hook/           # Keyboard hook
+│   ├── buffer/         # Text buffering
+│   ├── detector/       # Language detection
+│   ├── switcher/       # Layout switching
+│   ├── sound/          # Audio notifications
+│   ├── tray/           # System tray
+│   └── ...
+├── resources/          # Windows resources (icon, manifest)
+├── scripts/            # Build scripts
+└── PRD.md              # Product Requirements Document
+```
+
+## License
+
+MIT License - see [LICENSE](LICENSE) for details.
+
+## Author
+
+vrazraz - https://github.com/vrazraz

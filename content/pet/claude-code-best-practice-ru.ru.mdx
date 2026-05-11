@@ -1,0 +1,137 @@
+---
+title: claude-code-best-practice-ru
+slug: claude-code-best-practice-ru
+repo: vrazraz/claude-code-best-practice-ru
+demoUrl: ''
+stack: []
+stars: 1
+featured: false
+hidden: false
+overrideContent: false
+lastSyncedAt: '2026-05-08T12:23:26.023Z'
+lead: Русский перевод claude-code-best-practice — лучшие практики Claude Code
+---
+> Это русский перевод репозитория [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) от shanraisshan.
+
+# claude-code-best-practice
+практика делает Claude совершенным
+
+<a href="https://github.com/shanraisshan/claude-code-best-practice/stargazers">
+  <img src="https://img.shields.io/github/stars/shanraisshan/claude-code-best-practice?style=social" alt="GitHub Stars">
+</a>
+
+<p align="center">
+  <img src="!/claude-jumping.svg" alt="Маскот Claude Code прыгает" width="120" height="100">
+</p>
+
+<table align="center">
+  <tr>
+    <td><img src="!/boris-cherny.png" alt="Создатель Claude Code" width="100%"></td>
+    <td><img src="!/boris-cherny-2.png" alt="Создатель Claude Code" width="100%"></td>
+  </tr>
+</table>
+
+
+## КОНЦЕПЦИИ
+
+> **Примечание:** Пользовательские слэш-команды были объединены с навыками (skills). Файлы в `.claude/commands/` по-прежнему работают, но навыки (`.claude/skills/`) рекомендуются, так как поддерживают дополнительные возможности: вспомогательные файлы, контроль вызова и выполнение через субагентов.
+
+- **[Навыки (Skills)](https://code.claude.com/docs/en/skills)** — Переиспользуемые знания, рабочие процессы и слэш-команды, которые Claude может загружать по запросу или которые вы вызываете через `/skill-name`
+- **[Субагенты (Subagents)](https://code.claude.com/docs/en/sub-agents)** — Изолированные контексты выполнения, которые запускают собственные циклы и возвращают обобщённые результаты
+- **[Память (Memory)](https://code.claude.com/docs/en/memory)** — Постоянный контекст через файлы CLAUDE.md и импорты `@path`, которые Claude видит в каждой сессии
+- **[Правила (Rules)](https://code.claude.com/docs/en/memory#modular-rules-with-clauderules)** — Модульные тематические инструкции в `.claude/rules/*.md` с опциональной привязкой к путям через frontmatter
+- **[Хуки (Hooks)](https://code.claude.com/docs/en/hooks)** — Детерминированные скрипты, выполняющиеся вне агентного цикла при определённых событиях
+- **[MCP-серверы](https://code.claude.com/docs/en/mcp)** — Подключения по Model Context Protocol к внешним инструментам, базам данных и API
+- **[Плагины (Plugins)](https://code.claude.com/docs/en/plugins)** — Распространяемые пакеты, объединяющие навыки, субагентов, хуки и MCP-серверы
+- **[Маркетплейсы (Marketplaces)](https://code.claude.com/docs/en/discover-plugins)** — Размещение и обнаружение коллекций плагинов
+- **[Настройки (Settings)](https://code.claude.com/docs/en/settings)** — Иерархическая система конфигурации поведения Claude Code
+- **[Разрешения (Permissions)](https://code.claude.com/docs/en/iam)** — Детальный контроль доступа к инструментам и операциям
+
+**Обзор расширений:** Смотрите [Расширение Claude Code](https://code.claude.com/docs/en/features-overview) — когда использовать каждую функцию и как они взаимодействуют.
+
+## МОЙ ОПЫТ
+
+■ **Рабочие процессы**
+- Claude.md не должен превышать 150+ строк (всё ещё не гарантировано на 100%)
+- используйте команды (commands) для рабочих процессов вместо агентов
+- создавайте субагентов под конкретные функции (дополнительный контекст) с навыками (постепенное раскрытие) вместо общих qa, backend engineer
+- /memory, /rules, constitution.md ничего не гарантируют
+- делайте ручной /compact при максимуме 50%
+- всегда начинайте с режима планирования (plan mode)
+- подзадачи должны быть настолько маленькими, чтобы завершаться при менее чем 50% контекста
+- чистый cc лучше любых рабочих процессов для небольших задач
+- коммитьте часто — как только задача завершена, делайте коммит
+
+■ **Утилиты**
+- Терминал iTerm вместо IDE (проблема с вылетами)
+- Wispr Flow для голосовых промптов (10x продуктивность)
+- claude-code-voice-hooks для обратной связи от Claude
+- строка состояния (status line) для осведомлённости о контексте и быстрого сжатия
+- git worktrees для параллельной разработки
+- /config режим «не спрашивать разрешения» вместо dangerously—skip--permissions
+
+■ **Отладка**
+- /doctor
+- всегда просите Claude запускать терминал (логи которого хотите видеть) как фоновую задачу для лучшей отладки
+- используйте MCP (Claude in Chrome, Playwright, Chrome DevTools) чтобы Claude сам видел логи консоли Chrome
+- предоставляйте скриншоты проблемы
+
+## КОНТЕКСТНАЯ ИНЖЕНЕРИЯ
+- [Humanlayer — Как написать хороший Claude.md](https://www.humanlayer.dev/blog/writing-a-good-claude-md)
+- [Claude.md для больших монорепозиториев — Boris Cherny в X](https://github.com/shanraisshan/claude-code-best-practice/blob/main/reports/claude-md-for-larger-mono-repos.md)
+
+## РАБОЧИЕ ПРОЦЕССЫ
+- [RPI](/workflow/rpi/rpi-workflow.md)
+- [Рабочий процесс Boris Feb26](https://x.com/bcherny/status/2017742741636321619)
+- [Плагин Ralph с песочницей](https://www.youtube.com/watch?v=eAtvoGlpeRU)
+- [Human Layer RPI — Исследование Планирование Реализация](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/ace-fca.md)
+- [AgentOs — в 2026 это перебор (Brian Casel)](https://www.youtube.com/watch?v=0hdFJA-ho3c)
+- [Github Speckit](https://github.com/github/spec-kit)
+- [GSD — Get Shit Done](https://github.com/glittercowboy/get-shit-done)
+- [OpenSpec OPSX](https://github.com/Fission-AI/OpenSpec/blob/main/docs/opsx.md)
+- [Superpower](https://github.com/obra/superpowers)
+- [Рабочий процесс Andrej Karpathy](https://github.com/forrestchang/andrej-karpathy-skills)
+- [Рабочий процесс создателя Clawd Bot](https://www.youtube.com/watch?v=8lF7HmQ_RgY)
+
+## КЛЮЧЕВЫЕ СЛОВА
+
+**Claude:** `btw` (фоновая задача) • `"defaultMode": "bypassPermissions"` • ~~`ultrathink`~~ (устарело)
+
+**Сообщество:** Агентный рабочий процесс (Agentic Workflow) • AI-мусор (AI Slop) • Замыкание цикла (Closing the loop) • Раздувание контекста (Context Bloat) • Контекстная инженерия (Context Engineering) • Деградация контекста (Context Rot) • Тупиковая зона (Dumb Zone) • Галлюцинация (Hallucination) • Один выстрел (One Shot) • Постепенное раскрытие (Progressive Disclosure) • Тюрьма лимитов (Rate Limit Jail) • Метод игрового автомата (Slot Machine Method: save→run→revert→retry) • Святая троица (The Holy Trinity: Skills+Agents+Hooks) • Сжигание токенов (Token Burn) • Вайб-кодинг (Vibe Coding)
+
+## ВДОХНОВЕНИЕ ДЛЯ ФУНКЦИЙ CLAUDE CODE
+
+- [Claude Code Tasks — вдохновлены beats](https://www.reddit.com/r/ClaudeAI/comments/1qkjznp/anthropic_replaced_claude_codes_old_todos_with/) [Вдохновение](https://github.com/steveyegge/beads)
+- [Плагин Ralph](https://x.com/GeoffreyHuntley/status/2015031262692753449)
+
+## АРХИТЕКТУРА КОМАНДА + НАВЫК + СУБАГЕНТ
+
+<p align="center">
+  <img src="!/command-skill-agent-flow.svg" alt="Поток архитектуры Команда Навык Агент" width="600">
+</p>
+
+| Компонент | Роль | Пример |
+|-----------|------|--------|
+| **Команда (Command)** | Точка входа, взаимодействие с пользователем | `/weather-orchestrator` |
+| **Агент (Agent)** | Оркестрация рабочего процесса с предзагруженными навыками | агент `weather` |
+| **Навыки (Skills)** | Доменные знания, внедряемые при запуске | `weather-fetcher`, `weather-transformer` |
+
+**Когда использовать:** Многошаговые рабочие процессы • Внедрение доменных знаний • Последовательные задачи • Переиспользуемые компоненты
+
+**Почему это работает:** Постепенное раскрытие • Единый контекст выполнения • Чистое разделение • Переиспользуемость
+
+Смотрите [weather-orchestration-architecture](weather-orchestration/weather-orchestration-architecture.md) для деталей реализации.
+
+## НАСТРОЙКИ
+
+Смотрите [reports/claude-settings.md](reports/claude-settings.md) для полного справочника всех доступных параметров конфигурации `settings.json`.
+
+## ОТЧЁТЫ
+
+| Отчёт | Описание |
+|-------|----------|
+| [Agent SDK vs CLI: системные промпты](reports/claude-agent-sdk-vs-cli-system-prompts.md) | Почему вывод Claude CLI и Agent SDK может отличаться — архитектура системных промптов и детерминизм |
+| [Сравнение MCP для автоматизации браузера](reports/claude-in-chrome-v-chrome-devtools-mcp.md) | Сравнение Playwright, Chrome DevTools и Claude in Chrome для автоматизированного тестирования |
+| [Справочник настроек Claude Code](reports/claude-settings.md) | Полное руководство по всем параметрам конфигурации `settings.json` |
+| [Загрузка CLAUDE.md в монорепозиториях](reports/claude-md-for-larger-mono-repos.md) | Понимание поведения загрузки предков и потомков для файлов CLAUDE.md |
+| [Обнаружение навыков в монорепозиториях](reports/claude-skills-for-larger-mono-repos.md) | Как навыки обнаруживаются и загружаются в больших монорепозиториях |

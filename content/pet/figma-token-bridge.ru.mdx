@@ -1,0 +1,25 @@
+---
+title: "figma-token-bridge"
+slug: "figma-token-bridge"
+repo: "vrazraz/figma-token-bridge"
+demoUrl: ""
+stack: ["TypeScript", "Figma API", "Style Dictionary"]
+featured: true
+lead: "Двусторонний синк дизайн-токенов: правишь в Figma — прилетает в код, правишь в коде — в Figma."
+---
+
+# figma-token-bridge
+
+Маленький CLI-тул, который держит синхронизированными переменные Figma и токены в репозитории кода.
+
+## Зачем
+
+Дизайнер обновил палитру в Figma — изменения через API подтягиваются в репо как diff к Style Dictionary. Разработчик добавил/переименовал токен — мост ставит задачу в Figma переименовать переменную.
+
+## Как работает
+
+- Читает Figma Variables API.
+- Сравнивает с локальным `tokens.json`.
+- Генерирует пулл-реквест с обновлениями (или предлагает diff в Figma).
+
+> Шаблон. Содержимое из README репозитория `vrazraz/figma-token-bridge` подтянется автоматически в Фазе 4.

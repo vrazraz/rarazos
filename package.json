@@ -1,0 +1,45 @@
+{
+  "name": "razsite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Личный сайт Виталия — дизайнера сложных B2B / AI / MLOps систем",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "sync:telegram": "tsx --env-file=.env.local scripts/sync-telegram.ts",
+    "sync:pets": "tsx --env-file=.env.local scripts/sync-pets.ts"
+  },
+  "dependencies": {
+    "@octokit/rest": "^21.0.2",
+    "cheerio": "^1.2.0",
+    "framer-motion": "^11.15.0",
+    "gray-matter": "^4.0.3",
+    "iron-session": "^8.0.4",
+    "lucide-react": "^0.469.0",
+    "next": "15.1.4",
+    "next-intl": "^3.26.3",
+    "next-mdx-remote": "^5.0.0",
+    "next-themes": "^0.4.4",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "react-hook-form": "^7.54.2",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.5",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/mdx": "^2.0.13",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.6",
+    "@types/react-dom": "^19.0.3",
+    "eslint": "^9.18.0",
+    "eslint-config-next": "15.1.4",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "packageManager": "pnpm@10.19.0"
+}

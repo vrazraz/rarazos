@@ -1,0 +1,95 @@
+{
+  "site": {
+    "name": "RazSite",
+    "tagline": "Designer of complex B2B / AI / MLOps systems",
+    "ownerName": "Vitaliy"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "feed": "Feed",
+    "portfolio": "Portfolio",
+    "pet": "Pet projects",
+    "blog": "Blog",
+    "admin": "Admin",
+    "toggleTheme": "Toggle theme",
+    "toggleLanguage": "Toggle language"
+  },
+  "home": {
+    "heroLeadHandwritten": "Hi, I'm",
+    "heroSubtitle": "I design interfaces for hard products: B2B platforms, MLOps tooling, AI assistants. Turning tangled workflows into screens that make sense.",
+    "ctaPortfolio": "See portfolio",
+    "ctaFeed": "Read the feed",
+    "sectionsTitle": "What lives here",
+    "sections": {
+      "feed": "Feed — posts from Telegram",
+      "portfolio": "Portfolio — work cases",
+      "pet": "Pet projects — AI experiments",
+      "blog": "Blog — long-form writing"
+    }
+  },
+  "about": {
+    "title": "About",
+    "stub": "Coming soon. Long-form story about my work, methodology and experience."
+  },
+  "feed": {
+    "title": "Feed",
+    "subtitle": "Mirror of the @prouxui channel",
+    "stub": "Telegram import is planned for Phase 4."
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "subtitle": "Professional design cases",
+    "stub": "Cases will appear once the admin is wired up and the first entries are added."
+  },
+  "pet": {
+    "title": "AI Pet projects",
+    "subtitle": "Experiments, vibe coding and AI dev",
+    "stub": "Will be auto-synced from public repositories at github.com/vrazraz."
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Long-form writing",
+    "stub": "The first post will appear once the admin is ready."
+  },
+  "admin": {
+    "title": "Admin",
+    "stub": "Restricted area. Will be implemented in Phase 3."
+  },
+  "footer": {
+    "rights": "Made with care for the details",
+    "contacts": "Contacts"
+  },
+  "desktop": {
+    "icons": {
+      "about": "About",
+      "feed": "Feed",
+      "portfolio": "Portfolio",
+      "pet": "AI Pets",
+      "blog": "Blog",
+      "admin": "Admin",
+      "cv": "CV.pdf",
+      "contacts": "contacts.txt",
+      "links": "links.url",
+      "trash": "Trash"
+    },
+    "sticky": {
+      "hello": "Hi, I'm",
+      "hint": "Double-click an icon to open it. Drag them around — they'll stay put."
+    },
+    "cv": {
+      "title": "Resume",
+      "stub": "PDF resume and a quick on-screen summary land here soon."
+    },
+    "contacts": {
+      "title": "Contacts"
+    },
+    "links": {
+      "title": "Useful links"
+    },
+    "trash": {
+      "title": "Trash",
+      "empty": "Trash is empty."
+    }
+  }
+}

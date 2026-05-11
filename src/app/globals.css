@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------- */
+/*  Design tokens                                                   */
+/*  Light: paper-warm base; dark: deep ink with warm accent          */
+/* ---------------------------------------------------------------- */
+
+@theme {
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  --radius-sticker: 0.5rem;
+  --radius-window: 0.625rem;
+}
+
+:root {
+  /* paper / ink */
+  --color-paper: #fbf6ec;
+  --color-paper-2: #f4ecdb;
+  --color-ink: #1d1b18;
+  --color-ink-soft: #4a463f;
+
+  /* accents */
+  --color-accent-warm: #ff7a45;
+  --color-accent-cool: #2e7dd7;
+  --color-accent-yellow: #ffd866;
+
+  /* sticker palette */
+  --color-sticker-1: #ffe1c2;
+  --color-sticker-2: #d8efff;
+  --color-sticker-3: #fce4ec;
+  --color-sticker-4: #e6f4d8;
+  --color-sticker-5: #fff3b0;
+
+  /* surfaces */
+  --color-window: #ffffff;
+  --color-window-bar: #ececec;
+  --color-window-border: #d4cfc4;
+
+  /* lines */
+  --color-rule: #e4dccb;
+
+  --shadow-sticker: 4px 4px 0 0 rgba(29, 27, 24, 0.85);
+  --shadow-window: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 12px 32px -8px rgba(29, 27, 24, 0.18);
+}
+
+[data-theme="dark"],
+.dark {
+  --color-paper: #1a1814;
+  --color-paper-2: #221f1a;
+  --color-ink: #f6efde;
+  --color-ink-soft: #b8af9b;
+
+  --color-accent-warm: #ff8a5b;
+  --color-accent-cool: #6cb1ff;
+  --color-accent-yellow: #ffd866;
+
+  --color-sticker-1: #4a2f1f;
+  --color-sticker-2: #1f3550;
+  --color-sticker-3: #4a2538;
+  --color-sticker-4: #2c3d22;
+  --color-sticker-5: #4a4019;
+
+  --color-window: #2a2620;
+  --color-window-bar: #221e19;
+  --color-window-border: #3a342a;
+
+  --color-rule: #312c24;
+
+  --shadow-sticker: 4px 4px 0 0 rgba(0, 0, 0, 0.6);
+  --shadow-window: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 16px 40px -8px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------------------------------------------------------------- */
+/*  Base                                                            */
+/* ---------------------------------------------------------------- */
+
+html, body {
+  height: 100dvh;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  color-scheme: light dark;
+}
+
+body {
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  /* Desktop view is full-bleed; layout sets overflow-hidden on body */
+}
+
+::selection {
+  background: var(--color-accent-yellow);
+  color: var(--color-ink);
+}
+
+/* utilities used in markup ---------------------------------------- */
+
+.font-display { font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif; }
+.font-mono { font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.bg-paper { background-color: var(--color-paper); }
+.bg-paper-2 { background-color: var(--color-paper-2); }
+.bg-window { background-color: var(--color-window); }
+.bg-window-bar { background-color: var(--color-window-bar); }
+
+.text-ink { color: var(--color-ink); }
+.text-ink-soft { color: var(--color-ink-soft); }
+.text-accent-warm { color: var(--color-accent-warm); }
+.text-accent-cool { color: var(--color-accent-cool); }
+
+.border-rule { border-color: var(--color-rule); }
+.border-window { border-color: var(--color-window-border); }
+
+.shadow-sticker { box-shadow: var(--shadow-sticker); }
+.shadow-window { box-shadow: var(--shadow-window); }
+
+.sticker-1 { background-color: var(--color-sticker-1); }
+.sticker-2 { background-color: var(--color-sticker-2); }
+.sticker-3 { background-color: var(--color-sticker-3); }
+.sticker-4 { background-color: var(--color-sticker-4); }
+.sticker-5 { background-color: var(--color-sticker-5); }
+
+/* underline scribble -------------------------------------------- */
+
+.scribble {
+  position: relative;
+  display: inline-block;
+}
+.scribble::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.15em;
+  height: 0.32em;
+  background: var(--color-accent-warm);
+  opacity: 0.45;
+  transform: skewX(-8deg) rotate(-1deg);
+  border-radius: 999px;
+  z-index: -1;
+}
+
+/* tilt utility ---------------------------------------------------- */
+
+.tilt-l { transform: rotate(-1.2deg); }
+.tilt-r { transform: rotate(1.2deg); }
+
+/* prose tweaks ---------------------------------------------------- */
+
+.prose-rs h1, .prose-rs h2, .prose-rs h3 {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+.prose-rs h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+.prose-rs h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
+.prose-rs h3 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); }
+.prose-rs p { line-height: 1.6; }

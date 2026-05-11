@@ -1,0 +1,25 @@
+---
+title: "figma-token-bridge"
+slug: "figma-token-bridge"
+repo: "vrazraz/figma-token-bridge"
+demoUrl: ""
+stack: ["TypeScript", "Figma API", "Style Dictionary"]
+featured: true
+lead: "Bi-directional design-token sync: edit in Figma — lands in code; edit in code — lands in Figma."
+---
+
+# figma-token-bridge
+
+A small CLI tool that keeps Figma Variables and code-side tokens in sync.
+
+## Why
+
+A designer updates the palette in Figma — changes flow through the API into the repo as a Style Dictionary diff. A developer renames a token — the bridge files a task in Figma to rename the variable.
+
+## How it works
+
+- Reads the Figma Variables API.
+- Diffs against the local `tokens.json`.
+- Opens a pull request with updates (or proposes a diff in Figma).
+
+> Template. README content for `vrazraz/figma-token-bridge` will be auto-synced in Phase 4.
