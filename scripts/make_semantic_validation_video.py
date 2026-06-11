@@ -661,7 +661,8 @@ def render():
     writer = imageio.get_writer(
         OUT, fps=FPS, codec="libx264", quality=8,
         macro_block_size=None,
-        ffmpeg_params=["-pix_fmt", "yuv420p", "-profile:v", "high", "-preset", "medium"],
+        ffmpeg_params=["-pix_fmt", "yuv420p", "-profile:v", "high", "-preset", "medium",
+                       "-movflags", "+faststart"],
     )
 
     # границы сцен
