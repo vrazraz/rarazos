@@ -61,3 +61,7 @@ content/pet/*.source.mdx
 
 # claude memory (local only)
 .claude/
+
+# python bytecode cache
+__pycache__/
+*.pyc
